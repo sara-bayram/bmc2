@@ -1,0 +1,275 @@
+@import './UserManagement.css';
+
+.bmc-pending-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.bmc-pending-card {
+  display: flex;
+  align-items: stretch;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface-2) 88%, var(--surface));
+  overflow: hidden;
+  box-shadow: 0 2px 12px color-mix(in srgb, #000 6%, transparent);
+}
+
+[data-theme='dark'] .bmc-pending-card {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.bmc-pending-card__accent {
+  width: 5px;
+  flex-shrink: 0;
+  border-radius: 0;
+  background: linear-gradient(180deg, var(--primary), var(--primary-2));
+}
+
+.bmc-pending-card:nth-child(3n + 2) .bmc-pending-card__accent {
+  background: linear-gradient(180deg, #22c55e, #15803d);
+}
+
+.bmc-pending-card:nth-child(3n + 3) .bmc-pending-card__accent {
+  background: linear-gradient(180deg, #38bdf8, #0284c7);
+}
+
+.bmc-pending-card__main {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem 1rem 1rem 0.85rem;
+}
+
+.bmc-pending-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.bmc-pending-card__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  flex: 1;
+  min-width: 0;
+}
+
+.bmc-pending-date-pill {
+  flex-shrink: 0;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--muted) 12%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--border) 70%, var(--muted) 30%);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.bmc-pending-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 520px) {
+  .bmc-pending-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bmc-pending-field--wide {
+  grid-column: 1 / -1;
+}
+
+.bmc-pending-field__label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+
+.bmc-pending-field__value {
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.bmc-pending-field__value--muted {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.bmc-pending-qual-block {
+  margin-bottom: 0.75rem;
+}
+
+.bmc-pending-qual-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.bmc-pending-qual-pill {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.32rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--primary) 16%, var(--surface-3)),
+    color-mix(in srgb, var(--accent) 10%, var(--surface-2))
+  );
+  border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+  border-radius: 999px;
+  box-shadow: 0 1px 0 color-mix(in srgb, #fff 6%, transparent);
+}
+
+[data-theme='dark'] .bmc-pending-qual-pill {
+  box-shadow: none;
+}
+
+.bmc-pending-block {
+  margin-bottom: 0.65rem;
+}
+
+.bmc-pending-block__text {
+  margin: 0.35rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--text) 92%, var(--muted));
+}
+
+.bmc-pending-profile-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+}
+
+.bmc-pending-profile-thumb-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--primary-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.bmc-pending-profile-thumb-wrap:hover {
+  color: var(--primary);
+}
+
+.bmc-pending-profile-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: var(--surface-3);
+}
+
+.bmc-pending-profile-link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.bmc-pending-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-end;
+  align-self: flex-start;
+  gap: 0.45rem;
+  padding: 1rem 1rem 1rem 0.5rem;
+  border-left: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  background: color-mix(in srgb, var(--surface) 40%, transparent);
+}
+
+@media (max-width: 640px) {
+  .bmc-pending-card {
+    flex-direction: column;
+  }
+
+  .bmc-pending-card__accent {
+    width: 100%;
+    height: 4px;
+  }
+
+  .bmc-pending-card__main {
+    padding: 0.85rem 1rem 0.5rem;
+  }
+
+  .bmc-pending-card__actions {
+    border-left: none;
+    border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+    justify-content: stretch;
+    padding: 0.85rem 1rem 1rem;
+  }
+
+  .bmc-pending-card__actions .bmc-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+.bmc-approve-modal__content .bmc-pending-featured {
+  margin-top: 0;
+}
+
+.bmc-approve-modal__content .bmc-pending-featured__hint {
+  margin-bottom: 0;
+}
+
+.bmc-pending-featured {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+}
+
+.bmc-pending-featured__label {
+  font-size: 0.86rem;
+  color: var(--text);
+  font-weight: 600;
+  user-select: none;
+}
+
+.bmc-pending-featured__hint {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.45;
+  max-width: 36rem;
+}
+
+.bmc-pending-card__actions .bmc-btn {
+  padding: 0.5rem 0.85rem;
+  font-size: 0.84rem;
+  border-radius: 999px;
+}

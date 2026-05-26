@@ -1,0 +1,43 @@
+.bmc-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+}
+.bmc-shell__main {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+}
+.bmc-shell__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 1.5rem) clamp(0.85rem, 3vw, 1.5rem) 2.5rem;
+}
+
+@media (max-width: 900px) {
+  .bmc-shell {
+    flex-direction: column;
+  }
+  .bmc-sidebar {
+    width: 100%;
+    min-height: unset;
+    position: relative;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .bmc-sidebar__nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.5rem;
+    padding-bottom: 0.35rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .bmc-side-link {
+    flex: 0 0 auto;
+    min-width: max-content;
+  }
+}

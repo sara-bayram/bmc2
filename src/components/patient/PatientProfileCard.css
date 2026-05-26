@@ -1,0 +1,14 @@
+.bmc-patient-profile__identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.bmc-patient-profile__identity-text {
+  margin: 0;
+  min-width: 0;
+  line-height: 1.45;
+}

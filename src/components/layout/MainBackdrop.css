@@ -1,0 +1,129 @@
+.bmc-main-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Topographic dots — matches landing / auth feel, uses app theme tokens */
+.bmc-main-backdrop__topo {
+  position: absolute;
+  inset: 0;
+  opacity: 0.42;
+  background-image: repeating-radial-gradient(
+      circle at 20% 28%,
+      transparent 0,
+      transparent 38px,
+      color-mix(in srgb, var(--accent) 10%, transparent) 38px,
+      color-mix(in srgb, var(--accent) 10%, transparent) 39px
+    ),
+    repeating-radial-gradient(
+      circle at 78% 72%,
+      transparent 0,
+      transparent 52px,
+      color-mix(in srgb, var(--primary) 9%, transparent) 52px,
+      color-mix(in srgb, var(--primary) 9%, transparent) 53px
+    );
+  mask-image: linear-gradient(to bottom, black 70%, transparent);
+}
+
+[data-theme='dark'] .bmc-main-backdrop__topo {
+  opacity: 0.35;
+  mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+}
+
+.bmc-main-backdrop__mesh {
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(ellipse 72% 58% at 14% 22%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 56%),
+    radial-gradient(ellipse 68% 52% at 88% 78%, color-mix(in srgb, var(--primary) 13%, transparent), transparent 52%),
+    radial-gradient(circle at 48% 48%, color-mix(in srgb, var(--accent) 6%, var(--surface)), transparent 74%);
+  animation: bmc-main-backdrop-mesh 20s ease-in-out infinite alternate;
+}
+
+@keyframes bmc-main-backdrop-mesh {
+  from {
+    transform: scale(1) translate(0, 0);
+    opacity: 0.88;
+  }
+  to {
+    transform: scale(1.05) translate(-1.5%, 1.5%);
+    opacity: 1;
+  }
+}
+
+.bmc-main-backdrop__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(42px);
+  animation: bmc-main-backdrop-orb 8s ease-in-out infinite alternate;
+}
+
+.bmc-main-backdrop__orb--1 {
+  width: min(220px, 45vw);
+  height: min(220px, 45vw);
+  top: 8%;
+  right: 6%;
+  background: color-mix(in srgb, var(--primary) 32%, transparent);
+  animation-delay: -1.2s;
+}
+
+.bmc-main-backdrop__orb--2 {
+  width: min(280px, 55vw);
+  height: min(280px, 55vw);
+  bottom: 12%;
+  left: 4%;
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  animation-delay: -3s;
+}
+
+.bmc-main-backdrop__orb--3 {
+  width: 120px;
+  height: 120px;
+  top: 42%;
+  left: 38%;
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface-3));
+  animation: bmc-main-backdrop-orb2 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes bmc-main-backdrop-orb {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(14px, -12px) scale(1.07);
+  }
+}
+
+@keyframes bmc-main-backdrop-orb2 {
+  from {
+    transform: translate(0, 0);
+    opacity: 0.45;
+  }
+  to {
+    transform: translate(-18px, 16px);
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bmc-main-backdrop__mesh,
+  .bmc-main-backdrop__orb,
+  .bmc-main-backdrop__orb--3 {
+    animation: none;
+  }
+}
+
+/* Full-page variant (e.g. doctor pending) */
+.bmc-pending-shell {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.bmc-pending-shell__content {
+  position: relative;
+  z-index: 1;
+}

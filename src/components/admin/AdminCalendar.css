@@ -1,0 +1,461 @@
+.bmc-cal-root {
+  margin-top: 0.25rem;
+}
+
+.bmc-cal-range-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.bmc-cal-range-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.bmc-cal-range-select {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.45rem 2rem 0.45rem 0.65rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 14px) calc(50% - 3px), calc(100% - 9px) calc(50% - 3px);
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  min-width: 9.5rem;
+}
+
+.bmc-cal-range-select:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+.bmc-cal-range-select:focus {
+  outline: 2px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.bmc-cal-range-select--skeleton {
+  height: 2.25rem;
+  min-width: 9.5rem;
+  border-radius: 10px;
+  background: var(--surface-3);
+  animation: bmc-cal-pulse 1.2s ease-in-out infinite;
+}
+
+.bmc-cal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+  padding: 0.35rem;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 6%, var(--surface-2)),
+    var(--surface-2)
+  );
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+}
+
+.bmc-cal-nav {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.05rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.12s ease;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.bmc-cal-nav:hover {
+  background: var(--surface-3);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.bmc-cal-nav:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.bmc-cal-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+  min-width: 11rem;
+  text-align: center;
+  color: var(--text);
+}
+
+.bmc-cal-sheet.is-refreshing {
+  opacity: 0.62;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.bmc-cal-sheet--week .bmc-cal-cell {
+  min-height: 5.5rem;
+}
+
+.bmc-cal-sheet--month .bmc-cal-cell {
+  min-height: 3.6rem;
+}
+
+.bmc-cal-cells--month {
+  grid-auto-rows: minmax(3.6rem, auto);
+}
+
+.bmc-cal-root:has(.bmc-cal-sheet--week) .bmc-cal-title {
+  min-width: min(100%, 18rem);
+}
+
+.bmc-cal-root:has(.bmc-cal-sheet--month) .bmc-cal-title {
+  min-width: 11rem;
+}
+
+@media (max-width: 640px) {
+  .bmc-cal-toolbar .bmc-cal-title {
+    min-width: 0;
+    font-size: 0.88rem;
+    line-height: 1.25;
+    padding: 0 0.25rem;
+  }
+}
+
+.bmc-cal-sheet {
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.65rem;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme='dark'] .bmc-cal-sheet {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.bmc-cal-dow-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 0.5rem 0.35rem;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 10%, var(--surface-2)),
+    color-mix(in srgb, var(--primary) 6%, var(--surface-2))
+  );
+  border: 1px solid color-mix(in srgb, var(--border) 85%, var(--accent) 15%);
+}
+
+.bmc-cal-dow {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-align: center;
+  padding: 0.3rem 0;
+}
+
+.bmc-cal-cells {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+/* Legacy single-grid layout (loading skeletons) */
+.bmc-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.bmc-cal-cell {
+  min-height: 68px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.45rem 0.5rem;
+  gap: 0.3rem;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.12s ease;
+  position: relative;
+}
+
+.bmc-cal-cell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent 65%);
+  transition: opacity 0.2s ease;
+}
+
+.bmc-cal-cell:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.bmc-cal-cell:hover::before {
+  opacity: 1;
+}
+
+.bmc-cal-cell.is-muted {
+  opacity: 0.38;
+}
+
+.bmc-cal-cell.is-weekend:not(.is-muted) {
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface-2));
+}
+
+.bmc-cal-cell.is-today:not(.is-selected) {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+.bmc-cal-cell.is-today:not(.is-selected) .bmc-cal-date {
+  color: var(--primary-2);
+  font-weight: 800;
+}
+
+.bmc-cal-cell.is-selected {
+  border-color: var(--accent);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--accent) 16%, var(--surface-2)),
+    color-mix(in srgb, var(--primary) 10%, var(--surface-2))
+  );
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent),
+    0 8px 22px color-mix(in srgb, var(--accent) 14%, transparent);
+  transform: translateY(-1px);
+}
+
+.bmc-cal-cell.is-selected .bmc-cal-date {
+  color: var(--text);
+}
+
+.bmc-cal-date {
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.bmc-cal-dots {
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 0.15rem 0.4rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 28%, transparent), color-mix(in srgb, var(--accent) 22%, transparent));
+  color: var(--primary-2);
+  position: relative;
+  z-index: 1;
+  border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+[data-theme='dark'] .bmc-cal-dots {
+  color: var(--text);
+}
+
+.bmc-cal-cell.is-selected .bmc-cal-dots {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+.bmc-cal-detail {
+  margin-top: 1.35rem;
+  padding: 1rem 1.05rem;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.bmc-cal-detail h4 {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.bmc-cal-detail ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.bmc-cal-status {
+  text-transform: capitalize;
+  color: var(--text);
+}
+
+.bmc-cal-empty {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.bmc-cal-schedules {
+  margin-top: 1.35rem;
+  padding: 1rem 1.05rem 1.05rem;
+  border-radius: 14px;
+  border: 1px dashed color-mix(in srgb, var(--border) 70%, var(--muted) 30%);
+  background: color-mix(in srgb, var(--surface-2) 92%, transparent);
+}
+
+.bmc-cal-schedules h4 {
+  margin: 0 0 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.bmc-cal-schedules--doctor-week {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--border) 88%, var(--primary));
+  background: color-mix(in srgb, var(--surface-2) 94%, var(--surface));
+  box-shadow: 0 2px 12px color-mix(in srgb, #000 4%, transparent);
+}
+
+.bmc-cal-schedules__hint {
+  margin: 0 0 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  max-width: 44rem;
+}
+
+.bmc-cal-schedules__empty {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.bmc-cal-week-day-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.bmc-cal-week-day-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.bmc-cal-week-day-card__main {
+  min-width: 0;
+  flex: 1;
+}
+
+.bmc-cal-week-day-card__name {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+}
+
+.bmc-cal-week-day-card__summary,
+.bmc-cal-week-day-card__span {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.bmc-cal-week-day-card__span {
+  margin-top: 0.15rem;
+}
+
+.bmc-cal-skeleton {
+  padding: 0.5rem 0;
+}
+
+.bmc-cal-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 1rem;
+}
+
+.bmc-cal-skeleton-grid--month .bmc-cal-skeleton-cell {
+  aspect-ratio: 1;
+  min-height: 0;
+}
+
+.bmc-cal-skeleton-cell {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: linear-gradient(
+    90deg,
+    var(--surface-3) 0%,
+    color-mix(in srgb, var(--surface-3) 50%, var(--muted)) 50%,
+    var(--surface-3) 100%
+  );
+  background-size: 200% 100%;
+  animation: bmc-cal-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes bmc-cal-pulse {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.bmc-cal-sched-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  max-height: 200px;
+  overflow: auto;
+  line-height: 1.5;
+}

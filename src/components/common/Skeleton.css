@@ -1,0 +1,79 @@
+@keyframes bmc-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.bmc-skel-line {
+  height: 12px;
+  border-radius: 6px;
+  margin-bottom: 0.65rem;
+  background: linear-gradient(
+    90deg,
+    var(--surface-3) 0%,
+    color-mix(in srgb, var(--surface-3) 55%, var(--muted)) 50%,
+    var(--surface-3) 100%
+  );
+  background-size: 200% 100%;
+  animation: bmc-shimmer 1.35s ease-in-out infinite;
+}
+
+.bmc-skel-block .bmc-skel-line:last-child {
+  margin-bottom: 0;
+}
+
+.bmc-skel-card {
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 1rem;
+}
+
+.bmc-skel-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bmc-skel-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 720px) {
+  .bmc-skel-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bmc-skel-table__head,
+.bmc-skel-table__row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 0.8fr;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.bmc-skel-table__head .bmc-skel-line {
+  margin-bottom: 0;
+  height: 10px;
+  opacity: 0.7;
+}
+
+.bmc-skel-table__row .bmc-skel-line {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .bmc-skel-table__head,
+  .bmc-skel-table__row {
+    grid-template-columns: 1fr;
+  }
+}

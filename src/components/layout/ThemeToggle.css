@@ -1,0 +1,19 @@
+.bmc-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.bmc-theme-toggle:hover {
+  background: var(--surface-3);
+}
+.bmc-theme-toggle__icon {
+  font-size: 1rem;
+}

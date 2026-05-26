@@ -1,0 +1,52 @@
+.bmc-rec-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.bmc-rec-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bmc-rec-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.bmc-rec-meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+.bmc-rec-snippet {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.bmc-appt-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bmc-appt-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.bmc-appt-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+.bmc-appt-reason {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+}

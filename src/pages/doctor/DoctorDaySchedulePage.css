@@ -1,0 +1,68 @@
+.bmc-doc-day-sch {
+  max-width: 100%;
+}
+.bmc-doc-day-sch__toolbar {
+  margin-bottom: 1rem;
+}
+.bmc-doc-day-sch__meta {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+}
+.bmc-doc-day-sch__empty-hint {
+  margin: 0.5rem 0 1rem;
+  font-size: 0.9rem;
+}
+.bmc-doc-day-sch__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bmc-doc-day-sch__item {
+  border-bottom: 1px solid var(--border);
+  padding: 0.85rem 0;
+}
+.bmc-doc-day-sch__item:first-child {
+  padding-top: 0;
+}
+.bmc-doc-day-sch__item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.bmc-doc-day-sch__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.bmc-doc-day-sch__row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.bmc-doc-day-sch__edit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+.bmc-doc-day-sch__edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+/* Same “soft fill + border” feel as Edit (ghost), but danger-tinted */
+.bmc-doc-day-sch__remove.bmc-btn--ghost {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 14%, var(--surface-2));
+  border-color: color-mix(in srgb, var(--danger) 32%, var(--border));
+}
+.bmc-doc-day-sch__remove.bmc-btn--ghost:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 20%, var(--surface-3));
+}
+.bmc-doc-day-sch__remove.bmc-btn--ghost:active:not(:disabled) {
+  background: color-mix(in srgb, var(--surface-3) 82%, var(--danger) 18%);
+  border-color: color-mix(in srgb, var(--danger) 48%, var(--border));
+  box-shadow: inset 0 1px 3px color-mix(in srgb, #000 12%, transparent);
+}

@@ -1,0 +1,528 @@
+.bmc-book-card .bmc-card__body {
+  padding: 0;
+}
+
+.bmc-book-layout {
+  display: block;
+}
+
+.bmc-book-main {
+  padding: 1.25rem 1.35rem 1.75rem;
+  background: var(--surface);
+}
+
+/* Compact doctor row (replaces left/right sidebars) */
+.bmc-book-hero {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.bmc-book-hero-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--surface-3);
+  border: 2px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--primary-2);
+}
+
+.bmc-book-hero-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bmc-book-hero-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.bmc-book-hero-line {
+  margin: 0 0 0.2rem;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.bmc-book-hero-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.bmc-book-hero-sep {
+  margin: 0 0.35rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.bmc-book-hero-spec {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.88rem;
+}
+
+.bmc-book-hero-schedule {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.bmc-book-cal-wrap {
+  margin-bottom: 0.25rem;
+}
+
+.bmc-book-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  padding: 0.35rem;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 6%, var(--surface-2)),
+    var(--surface-2)
+  );
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+}
+
+.bmc-book-nav {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.05rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.12s ease;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.bmc-book-nav:hover {
+  background: var(--surface-3);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.bmc-book-nav:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.bmc-book-month-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  min-width: 11rem;
+  text-align: center;
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+}
+
+.bmc-book-cal-sheet {
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.65rem;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme='dark'] .bmc-book-cal-sheet {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.bmc-book-dow-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 0.5rem 0.35rem;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 10%, var(--surface-2)),
+    color-mix(in srgb, var(--primary) 6%, var(--surface-2))
+  );
+  border: 1px solid color-mix(in srgb, var(--border) 85%, var(--accent) 15%);
+}
+
+.bmc-book-cal-cells {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Loading skeleton (7×4 placeholder cells) */
+.bmc-book-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bmc-book-dow {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-align: center;
+  padding: 0.3rem 0;
+}
+
+.bmc-book-cell {
+  min-height: 88px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0.35rem;
+  padding: 0.5rem 0.4rem 0.45rem;
+  transition:
+    border-color 0.14s ease,
+    background 0.14s ease,
+    box-shadow 0.14s ease,
+    opacity 0.14s ease;
+  font: inherit;
+  text-align: left;
+}
+
+@media (min-width: 1100px) {
+  .bmc-book-cell {
+    min-height: 108px;
+    padding: 0.55rem 0.45rem 0.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .bmc-book-cal-cells {
+    gap: 7px;
+  }
+
+  .bmc-book-cell {
+    min-height: 76px;
+    padding: 0.42rem 0.3rem 0.38rem;
+    border-radius: 12px;
+  }
+
+  .bmc-book-legend {
+    gap: 0.5rem 0.85rem;
+    font-size: 0.68rem;
+  }
+}
+
+.bmc-book-cell-num {
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1;
+  align-self: flex-start;
+}
+
+@media (max-width: 520px) {
+  .bmc-book-cell-num {
+    font-size: 0.95rem;
+  }
+}
+
+/* Open days: obvious “bookable” cue */
+.bmc-book-cell.has-open {
+  border-color: color-mix(in srgb, var(--primary) 52%, var(--border));
+  background: color-mix(in srgb, var(--primary) 9%, var(--surface-2));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.bmc-book-cell.has-open:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 14%, var(--surface-2));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--primary) 18%, transparent),
+    0 4px 14px color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.bmc-book-cell.is-selected {
+  border-color: var(--primary);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--primary) 35%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--primary) 20%, transparent);
+  background: color-mix(in srgb, var(--primary) 16%, var(--surface-2));
+}
+
+.bmc-book-cell.is-today:not(.is-selected):not(.is-muted) {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.bmc-book-cell.is-today:not(.is-selected):not(.is-muted) .bmc-book-cell-num {
+  color: var(--accent);
+}
+
+.bmc-book-cell.is-weekend:not(.is-muted) .bmc-book-cell-num {
+  color: var(--danger);
+}
+
+/* Adjacent month */
+.bmc-book-cell.is-muted {
+  opacity: 0.28;
+  cursor: default;
+  border-style: dashed;
+}
+
+/* Past days in current month */
+.bmc-book-cell.is-past:not(.is-muted) {
+  opacity: 0.42;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+/* In month, doctor has hours this weekday but every slot is taken */
+.bmc-book-cell.is-full:not(.is-muted) {
+  opacity: 0.72;
+  cursor: not-allowed;
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--muted) 40%, var(--border));
+  background: color-mix(in srgb, var(--muted) 6%, var(--surface-2));
+}
+
+.bmc-book-cell.is-full:not(.is-muted)::after {
+  content: 'Full';
+  display: block;
+  margin-top: auto;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* In month, no published hours that day */
+.bmc-book-cell.is-no-hours:not(.is-muted) {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-style: dotted;
+  border-color: color-mix(in srgb, var(--border) 90%, var(--muted));
+  background: var(--surface-2);
+}
+
+.bmc-book-cell.is-no-hours:not(.is-muted)::after {
+  content: '—';
+  display: block;
+  margin-top: auto;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+  opacity: 0.85;
+}
+
+.bmc-book-cell:disabled {
+  pointer-events: none;
+}
+
+/* Inline times inside day (wide screens only) */
+.bmc-book-cell-times {
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 0.15rem;
+  width: 100%;
+  min-height: 0;
+}
+
+@media (min-width: 1100px) {
+  .bmc-book-cell.has-open .bmc-book-cell-times {
+    display: flex;
+  }
+}
+
+.bmc-book-cell-time-pill {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 0.2rem 0.28rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--primary) 16%, var(--surface));
+  color: var(--primary-2);
+  border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bmc-book-cell-time-more {
+  font-size: 0.58rem;
+  font-weight: 800;
+  color: var(--muted);
+  text-align: center;
+  padding-top: 1px;
+}
+
+.bmc-book-slots {
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
+}
+
+.bmc-book-slots h4 {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.bmc-book-slot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.bmc-book-slot {
+  min-width: 6.25rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: not-allowed;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition:
+    border-color 0.12s ease,
+    background 0.12s ease,
+    color 0.12s ease,
+    box-shadow 0.12s ease,
+    transform 0.12s ease;
+}
+
+.bmc-book-slot.is-booked {
+  opacity: 0.52;
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--muted) 45%, var(--border));
+  background: color-mix(in srgb, var(--muted) 5%, var(--surface-2));
+}
+
+.bmc-book-slot-time.is-unavailable {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+}
+
+.bmc-book-slot-dur.is-dimmed {
+  opacity: 0.75;
+}
+
+.bmc-book-slot.is-free {
+  border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+  color: var(--text);
+  background: color-mix(in srgb, var(--primary) 6%, var(--surface));
+  cursor: pointer;
+}
+
+.bmc-book-slot.is-free:hover {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, var(--surface));
+}
+
+.bmc-book-slot.is-picked {
+  border-color: var(--primary);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--primary) 88%, #000), var(--primary));
+  color: #fff;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--primary) 25%, transparent),
+    0 6px 20px color-mix(in srgb, var(--primary) 22%, transparent);
+  transform: translateY(-1px);
+}
+
+.bmc-book-slot.is-picked.is-free:hover {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--primary) 92%, #000), var(--primary));
+  color: #fff;
+}
+
+.bmc-book-slot.is-picked .bmc-book-slot-time,
+.bmc-book-slot.is-picked .bmc-book-slot-dur {
+  text-decoration: none;
+  opacity: 1;
+}
+
+.bmc-book-slot-check {
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.bmc-book-form {
+  margin-top: 1.35rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+}
+
+.bmc-book-form .bmc-btn {
+  margin-top: 0.5rem;
+}
+
+/* Legend under toolbar (optional clarity) */
+.bmc-book-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  justify-content: center;
+  margin: -0.35rem 0 1rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.bmc-book-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bmc-book-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.bmc-book-legend .lg-open i {
+  background: color-mix(in srgb, var(--primary) 45%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--primary) 55%, var(--border));
+}
+
+.bmc-book-legend .lg-full i {
+  border: 1px dashed var(--border);
+  background: color-mix(in srgb, var(--muted) 8%, var(--surface-2));
+}
+
+.bmc-book-legend .lg-none i {
+  border: 1px dotted var(--border);
+  background: var(--surface-2);
+}

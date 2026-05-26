@@ -1,0 +1,10 @@
+.bmc-admin-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.bmc-admin-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}

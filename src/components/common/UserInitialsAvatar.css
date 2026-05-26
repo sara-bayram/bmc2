@@ -1,0 +1,32 @@
+.bmc-user-initials-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  border-radius: 12px;
+  user-select: none;
+  line-height: 1;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 28%, transparent);
+}
+
+.bmc-user-initials-avatar--sm {
+  width: 36px;
+  height: 36px;
+  font-size: 0.72rem;
+}
+
+.bmc-user-initials-avatar--md {
+  width: 42px;
+  height: 42px;
+  font-size: 0.82rem;
+}
+
+.bmc-user-initials-avatar--lg {
+  width: 56px;
+  height: 56px;
+  font-size: 1rem;
+}
